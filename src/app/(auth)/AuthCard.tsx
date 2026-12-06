@@ -7,7 +7,6 @@ const useStyles = makeStyles({
   wrap: { minHeight: "100vh", display: "grid", placeItems: "center", padding: "24px", background: "linear-gradient(160deg, #14243B 0%, #1F3A5F 55%, #F5F5F5 55%)" },
   card: { width: "100%", maxWidth: "440px", padding: "32px", display: "flex", flexDirection: "column", gap: "14px" },
   brand: { display: "flex", alignItems: "center", gap: "10px", fontWeight: 700, fontSize: "18px", marginBottom: "6px" },
-  logo: { width: "30px", height: "30px", borderRadius: "8px", background: "#F2C94C", color: "#14243B", display: "grid", placeItems: "center", fontWeight: 800 },
 });
 
 export function AuthCard({ title, subtitle, children, footer }: { title: string; subtitle?: string; children: React.ReactNode; footer?: React.ReactNode }) {
@@ -15,7 +14,7 @@ export function AuthCard({ title, subtitle, children, footer }: { title: string;
   return (
     <div className={s.wrap}>
       <Card className={s.card}>
-        <Link href="/portal" className={s.brand}><span className={s.logo}>T</span>TorneoPro</Link>
+        <Link href="/portal" className={s.brand} aria-label="TorneoPro"><img src="/brand/logo.png" alt="TorneoPro" style={{ height: 40, width: "auto", display: "block" }} /></Link>
         <Title2>{title}</Title2>
         {subtitle && <Text style={{ color: tokens.colorNeutralForeground3 }}>{subtitle}</Text>}
         {children}

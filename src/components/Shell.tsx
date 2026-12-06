@@ -64,7 +64,6 @@ const useStyles = makeStyles({
   },
   sideOpen: { "@media (max-width: 860px)": { transform: "translateX(0)" } },
   brand: { display: "flex", alignItems: "center", gap: "10px", padding: "4px 10px 14px", fontWeight: 700, fontSize: "18px", color: "#fff" },
-  logo: { width: "30px", height: "30px", borderRadius: "8px", background: "#F2C94C", color: "#14243B", display: "grid", placeItems: "center", fontWeight: 800 },
   modLabel: { fontSize: "11px", letterSpacing: ".08em", color: "#8FA3C0", padding: "10px 10px 6px" },
   item: {
     display: "flex", alignItems: "center", gap: "10px", padding: "8px 10px", borderRadius: "6px", color: "#C9D5E6", fontSize: "14px",
@@ -104,7 +103,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className={s.root}>
       <aside className={`${s.side} ${open ? s.sideOpen : ""}`}>
-        <Link href="/panel" className={s.brand}><span className={s.logo}>T</span>TorneoPro</Link>
+        <Link href="/panel" className={s.brand} aria-label="TorneoPro"><img src="/brand/logo-light.png" alt="TorneoPro" style={{ height: 34, width: "auto", display: "block" }} /></Link>
         <div className={s.modLabel}>MÓDULOS</div>
         {items.map((n) => (
           <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className={`${s.item} ${isActive(n.href) ? s.active : ""}`}>
