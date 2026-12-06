@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Fluent UI v9 (Griffel) necesita transpilarse para SSR en App Router
+  transpilePackages: ["@fluentui/react-components"],
 };
 
 export default nextConfig;
